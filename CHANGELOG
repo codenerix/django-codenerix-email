@@ -1,387 +1,181 @@
-django_codenerix_email (4.0.53) stable; urgency=low
+# Changelog
+All notable changes to this project will be documented in this file.
 
-  * Bounce DSN parser reads per-recipient fields (RFC 3464), not only the
-    per-message block, so Action/Status were never found
-  * Bounce reason now includes the SMTP Diagnostic-Code
-  * Heuristic bounce detection no longer assumes hard bounce when no SMTP
-    code is available, it reports soft instead
-  * Tracking ID lookup in body text accepts the 32 char hex form written by
-    get_headers(), it only matched the dashed form before
-  * Message-ID domain extracted with parseaddr(), a display name in
-    EMAIL_FROM produced a malformed Message-ID
-  * EMAIL_FROM falls back to DEFAULT_FROM_EMAIL when undefined
-  * EmailMessage.save() fills in efrom when empty and warns about it
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Fri, 14 Aug 2026 13:30:00 +0200
+## [4.0.53] - 2026-08-14
+- Bounce DSN parser reads per-recipient fields (RFC 3464), not only the
+  per-message block, so Action/Status were never found
+- Bounce reason now includes the SMTP Diagnostic-Code
+- Heuristic bounce detection no longer assumes hard bounce when no SMTP
+  code is available, it reports soft instead
+- Tracking ID lookup in body text accepts the 32 char hex form written by
+  get_headers(), it only matched the dashed form before
+- Message-ID domain extracted with parseaddr(), a display name in
+  EMAIL_FROM produced a malformed Message-ID
+- EMAIL_FROM falls back to DEFAULT_FROM_EMAIL when undefined
+- EmailMessage.save() fills in efrom when empty and warns about it
 
+## [4.0.52] - 2026-05-10
+- Emails Send command improved
+- Legacy commands rewrotten in a more idiomatic way
 
-django_codenerix_email (4.0.52) stable; urgency=low
+## [4.0.51] - 2026-03-13
+- Retry system repaired
 
-  * Emails Send command improved
-  * Legacy commands rewrotten in a more idiomatic way
+## [4.0.50] - 2026-03-13
+- Guards added to send
+- EmailFollow hidden pixel repaired
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 10 May 2026 07:45:00 +0200
+## [4.0.49] - 2026-03-27
+- Missing migration added
 
+## [4.0.48] - 2026-02-06
+- Example corrected in management command
 
-django_codenerix_email (4.0.51) stable; urgency=low
+## [4.0.47] - 2026-02-06
+- Max retries is not considered in emails_send management command
 
-  * Retry system repaired
+## [4.0.46] - 2026-02-03
+- EmailMessage form reordered
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 13 Mar 2026 12:44:00 +0200
+## [4.0.45] - 2026-02-03
+- Corrected message when using emails_send --all
 
-django_codenerix_email (4.0.50) stable; urgency=low
+## [4.0.44] - 2026-02-02
+- Improved emails_recv to support --file argument to read an email from a file
 
-  * Guards added to send
-  * EmailFollow hidden pixel repaired
+## [4.0.43] - 2026-02-02
+- Correction to BOUNCE TYPE string detection
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 13 Mar 2026 12:26:00 +0200
+## [4.0.42] - 2025-10-20
+- Sometimes encoded headers are smart strings that need str() to avoid the complexity
+  of the object.
 
-django_codenerix_email (4.0.49) stable; urgency=low
+## [4.0.42] - 2025-10-20
+- Added ignore to prevent decoding errors while processing messages for mixed encodes
 
-  * Missing migration added
+## [4.0.41] - 2025-10-20
+- Prevent crashes from invalid charsets in received messages
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Fri, 27 Mar 2026 14:55:00 +0200
+## [4.0.40] - 2025-10-08
+- Corrected the way EmailMessage show bounces to improve performance
 
+## [4.0.39] - 2025-10-08
+- Added options to chosse the IMAP selector and to DELETE emails or set them as SEEN for a more granular control
 
-django_codenerix_email (4.0.48) stable; urgency=low
+## [4.0.38] - 2025-10-08
+- Added filtering support for IMAP receiving emails
 
-  * Example corrected in management command
+## [4.0.37] - 2025-09-30
+- Content Subtype removed from send()
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 06 Feb 2026 12:01:00 +0200
+## [4.0.36] - 2025-09-30
+- Deprecation warning repaired
 
+## [4.0.35] - 2025-09-30
+- Email commands deprecated to a new more standard name
 
-django_codenerix_email (4.0.47) stable; urgency=low
+## [4.0.34] - 2025-09-30
+- Removed forgotten print in the code
 
-  * Max retries is not considered in emails_send management command
+## [4.0.33] - 2025-09-30
+- Command recv_emails wont't fail if silent is enabled
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 06 Feb 2026 11:53:00 +0200
+## [4.0.32] - 2025-09-29
+- Added details modal window for sent and received emails
 
+## [4.0.31] - 2025-09-29
+- Several improvements on type checking
 
-django_codenerix_email (4.0.46) stable; urgency=low
+## [4.0.30] - 2025-09-26
+- Added support to receive emails throught IMAP, analize bounces and relate with sent emails
 
-  * EmailMessage form reordered
+## [4.0.29] - 2025-08-04
+- Added subject to the template listing
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 03 Feb 2026 12:20:00 +0200
+## [4.0.28] - 2025-07-28
+- Support self Message-ID when no other is indicated
 
+## [4.0.27] - 2025-05-12
+- Support for manage.py command "test_email" which now support extra arguments to improve testing
 
-django_codenerix_email (4.0.45) stable; urgency=low
+## [4.0.26] - 2025-01-31
+- Reversed the list of Email Templates
 
-  * Corrected message when using emails_send --all
+## [4.0.25] - 2024-12-30
+- Test email script corrected
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 03 Feb 2026 12:03:00 +0200
+## [4.0.24] - 2024-12-23
+- Updated package naming to compliant with PEP625
 
+## [4.0.23] - 2024-10-21
+- Translations
 
-django_codenerix_email (4.0.44) stable; urgency=low
+## [4.0.22] - 2024-10-15
+- Not to confuse the user, the default ordering for EmailMessages is now "-created"
 
-  * Improved emails_recv to support --file argument to read an email from a file
+## [4.0.21] - 2024-10-15
+- Added support for custom headers for EmailMessages
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 02 Feb 2026 10:16:00 +0200
+## [4.0.20] - 2024-10-11
+- Repaired headers for EmailMessages
 
+## [4.0.19] - 2024-10-11
+- Improved listing of messages
 
-django_codenerix_email (4.0.43) stable; urgency=medium
+## [4.0.18] - 2024-10-10
+- Newer version of CODENERIX is required for this one to work
 
-  * Correction to BOUNCE TYPE string detection
+## [4.0.17] - 2024-10-10
+- Support for unsubscribe headers
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 02 Feb 2026 10:12:00 +0200
+## [4.0.16] - 2024-06-17
+- Improved listing for sent emails
 
+## [4.0.15] - 2024-06-10
+- Translations to Spanish
 
-django_codenerix_email (4.0.42) stable; urgency=medium
+## [4.0.14] - 2024-06-05
+- Added new datetime_filter in EmailMessage list
 
-  * Sometimes encoded headers are smart strings that need str() to avoid the complexity
-    of the object.
+## [4.0.13] - 2024-06-04
+- Removed warnings on silent mode
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 20 Oct 2025 07:04:00 +0200
+## [4.0.12] - 2024-06-04
+- Don't say about reconnections if everything goes fine
 
+## [4.0.11] - 2024-06-04
+- Improved mailing system
 
-django_codenerix_email (4.0.42) stable; urgency=medium
+## [4.0.10] - 2024-06-02
+- Improved the way the list of EmailMessages is shown
 
-  * Added ignore to prevent decoding errors while processing messages for mixed encodes
+## [4.0.9] - 2024-06-02
+- Breadcrumb ford emails
+- Template variable context renamed from '__emsg__uuid__' to 'CDNX_EMAIL_emsg_uuid'
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 20 Oct 2025 06:45:00 +0200
+## [4.0.8] - 2024-05-29
+- Breadcrumb ford emails
 
+## [4.0.7] - 2024-05-23
+- Follow opened emails: register opened only the first time
 
-django_codenerix_email (4.0.41) stable; urgency=medium
+## [4.0.6] - 2024-05-22
+- Follow opened emails: added tag __emsg__uuid__ for body context
 
-  * Prevent crashes from invalid charsets in received messages
+## [4.0.5] - 2024-05-22
+- Follow opened emails
 
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 20 Oct 2025 06:40:00 +0200
+## [4.0.4] - 2024-04-08
+- Debugger now uses codenerix-lib
 
+## [4.0.3] - 2024-02-07
+- Changes default ordering for Email Messages Queue List
 
-django_codenerix_email (4.0.40) stable; urgency=medium
+## [4.0.2] - 2023-12-18
+- Silent parameter in sent will not warn about connection status
 
-  * Corrected the way EmailMessage show bounces to improve performance
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 08 Oct 2025 08:06:00 +0200
-
-
-django_codenerix_email (4.0.39) stable; urgency=medium
-
-  * Added options to chosse the IMAP selector and to DELETE emails or set them as SEEN for a more granular control
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 08 Oct 2025 08:06:00 +0200
-
-
-django_codenerix_email (4.0.38) stable; urgency=medium
-
-  * Added filtering support for IMAP receiving emails
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 08 Oct 2025 07:00:00 +0200
-
-
-django_codenerix_email (4.0.37) stable; urgency=medium
-
-  * Content Subtype removed from send()
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 30 Sep 2025 12:31:00 +0200
-
-
-django_codenerix_email (4.0.36) stable; urgency=medium
-
-  * Deprecation warning repaired
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 30 Sep 2025 12:08:00 +0200
-
-
-django_codenerix_email (4.0.35) stable; urgency=medium
-
-  * Email commands deprecated to a new more standard name
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 30 Sep 2025 11:48:00 +0200
-
-
-django_codenerix_email (4.0.34) stable; urgency=medium
-
-  * Removed forgotten print in the code
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 30 Sep 2025 11:07:00 +0200
-
-
-django_codenerix_email (4.0.33) stable; urgency=medium
-
-  * Command recv_emails wont't fail if silent is enabled
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 30 Sep 2025 07:49:00 +0200
-
-
-django_codenerix_email (4.0.32) stable; urgency=medium
-
-  * Added details modal window for sent and received emails
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 29 Sep 2025 08:54:00 +0200
-
-
-django_codenerix_email (4.0.31) stable; urgency=medium
-
-  * Several improvements on type checking
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 29 Sep 2025 08:36:00 +0200
-
-
-django_codenerix_email (4.0.30) stable; urgency=medium
-
-  * Added support to receive emails throught IMAP, analize bounces and relate with sent emails
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Fri, 26 Sep 2025 06:37:00 +0200
-
-
-django_codenerix_email (4.0.29) stable; urgency=medium
-
-  * Added subject to the template listing
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 04 Aug 2025 07:59:00 +0200
-
-
-django_codenerix_email (4.0.28) stable; urgency=medium
-
-  * Support self Message-ID when no other is indicated
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 28 Jul 2025 11:01:00 +0200
-
-
-django_codenerix_email (4.0.27) stable; urgency=medium
-
-  * Support for manage.py command "test_email" which now support extra arguments to improve testing
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 12 May 2025 11:57:00 +0200
-
-
-django_codenerix_email (4.0.26) stable; urgency=medium
-
-  * Reversed the list of Email Templates
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 31 Jan 2025 09:28:00 +0200
-
-
-django_codenerix_email (4.0.25) stable; urgency=medium
-
-  * Test email script corrected
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 30 Dec 2024 06:59:00 +0200
-
-
-django_codenerix_email (4.0.24) stable; urgency=medium
-
-  * Updated package naming to compliant with PEP625
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 23 Dec 2024 11:09:00 +0200
-
-
-django-codenerix-email (4.0.23) stable; urgency=medium
-
-  * Translations
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Thu, 21 Oct 2024 08:36:00 +0200
-
-
-django-codenerix-email (4.0.22) stable; urgency=medium
-
-  * Not to confuse the user, the default ordering for EmailMessages is now "-created"
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Thu, 15 Oct 2024 10:56:00 +0200
-
-
-django-codenerix-email (4.0.21) stable; urgency=medium
-
-  * Added support for custom headers for EmailMessages
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Thu, 15 Oct 2024 10:26:00 +0200
-
-
-django-codenerix-email (4.0.20) stable; urgency=medium
-
-  * Repaired headers for EmailMessages
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Thu, 11 Oct 2024 12:57:00 +0200
-
-
-django-codenerix-email (4.0.19) stable; urgency=medium
-
-  * Improved listing of messages
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Thu, 11 Oct 2024 06:26:00 +0200
-
-
-django-codenerix-email (4.0.18) stable; urgency=medium
-
-  * Newer version of CODENERIX is required for this one to work
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Thu, 10 Oct 2024 14:37:00 +0200
-
-
-django-codenerix-email (4.0.17) stable; urgency=medium
-
-  * Support for unsubscribe headers
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Thu, 10 Oct 2024 14:33:00 +0200
-
-
-django-codenerix-email (4.0.16) stable; urgency=medium
-
-  * Improved listing for sent emails
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 17 Jun 2024 06:22:00 +0200
-
-
-django-codenerix-email (4.0.15) stable; urgency=medium
-
-  * Translations to Spanish
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 10 Jun 2024 08:29:00 +0200
-
-
-django-codenerix-email (4.0.14) stable; urgency=medium
-
-  * Added new datetime_filter in EmailMessage list
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 05 Jun 2024 11:05:00 +0200
-
-
-django-codenerix-email (4.0.13) stable; urgency=medium
-
-  * Removed warnings on silent mode
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 04 Jun 2024 21:59:00 +0200
-
-
-django-codenerix-email (4.0.12) stable; urgency=medium
-
-  * Don't say about reconnections if everything goes fine
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 04 Jun 2024 21:51:00 +0200
-
-
-django-codenerix-email (4.0.11) stable; urgency=medium
-
-  * Improved mailing system
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 04 Jun 2024 13:40:00 +0200
-
-
-django-codenerix-email (4.0.10) stable; urgency=medium
-
-  * Improved the way the list of EmailMessages is shown
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Sun, 02 Jun 2024 21:33:00 +0200
-
-
-django-codenerix-email (4.0.9) stable; urgency=medium
-
-  * Breadcrumb ford emails
-  * Template variable context renamed from '__emsg__uuid__' to 'CDNX_EMAIL_emsg_uuid'
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Sun, 02 Jun 2024 21:05:00 +0200
-
-
-django-codenerix-email (4.0.8) stable; urgency=medium
-
-  * Breadcrumb ford emails
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 29 May 2024 07:45:00 +0200
-
-
-django-codenerix-email (4.0.7) stable; urgency=medium
-
-  * Follow opened emails: register opened only the first time
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Thu, 23 May 2024 07:51:00 +0200
-
-
-
-django-codenerix-email (4.0.6) stable; urgency=medium
-
-  * Follow opened emails: added tag __emsg__uuid__ for body context
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 22 May 2024 15:00:00 +0200
-
-
-django-codenerix-email (4.0.5) stable; urgency=medium
-
-  * Follow opened emails
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 22 May 2024 14:44:22 +0200
-
-
-django-codenerix-email (4.0.4) stable; urgency=medium
-
-  * Debugger now uses codenerix-lib
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Mon, 8 Apr 2024 13:04:01 +0200
-
-
-django-codenerix-email (4.0.3) stable; urgency=medium
-
-  * Changes default ordering for Email Messages Queue List
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Wed, 7 Feb 2024 10:57:21 +0200
-
-django-codenerix-email (4.0.2) stable; urgency=medium
-
-  * Silent parameter in sent will not warn about connection status
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 18 Dec 2023 06:51:37 +0200
-
-django-codenerix-email (4.0.1) stable; urgency=medium
-
-  * Django 4.x support
-
- -- Juanmi Taboada <juanmi@juanmitaboada.com>  Tue, 17 May 2023 14:30:14 +0200
+## [4.0.1] - 2023-05-17
+- Django 4.x support
