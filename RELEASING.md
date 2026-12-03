@@ -55,20 +55,65 @@ Done once per project; you do **not** repeat this for each release.
 
 `make publish` runs, in order, stopping at the first failure:
 
-1. `release-guards`: the version is readable, the tag `vX.Y.Z` exists
-   neither locally nor on origin, `CHANGELOG` has an entry for it, and
-   there are no untracked files.
+1. `release-guards`: the version is readable, the current branch is
+   `master` and contains `origin/master` (fetched first), the tag `vX.Y.Z`
+   exists neither locally nor on origin, `CHANGELOG` has an entry for it,
+   and there are no untracked files.
 2. `lint` (ruff, mypy), `test` and `build-check` (local build plus the
    wheel file-list guard).
 3. Commits the pending changes as `Release X.Y.Z` (skipped if the bump is
    already committed), creates the annotated tag `vX.Y.Z` with the
-   `CHANGELOG` section as its message, and pushes `master` and the tag.
+   `CHANGELOG` section, headings included, as its message, and pushes
+   `master` and the tag.
 4. Waits for the CI run on that commit and stops if it is not green.
 5. Creates the GitHub Release from the tag, which triggers
    `release.yml`, and follows that run until it finishes.
 
 A green Release run means it is live on PyPI:
 <https://pypi.org/project/django-codenerix-email/>
+
+## Recovery
+
+What is public after each step decides the way back. PyPI never accepts the
+same file name twice, not even after the release is deleted there.
+
+- **CI is red after the tag push.** `make publish` stops before the GitHub
+  Release exists, so nothing reached PyPI; the version bump commit and the
+  tag are on origin. If the run failed for a reason outside the code (a
+  runner or network error), re-run it (`gh run rerun <run-id> --failed`, or
+  *Re-run failed jobs* on the Actions page) and, once it is green, finish by
+  hand: `gh release create vX.Y.Z --title X.Y.Z --notes-from-tag`, then
+  follow the Release run. If the code must change, delete the tag (see
+  below), fix and commit on `master`, and run `make publish` again: the
+  commit step is skipped because the bump is already committed.
+- **The Release run failed.** Read which step failed. If it failed before
+  "Publish to PyPI" (tag guard, build, wheel file list) or that step
+  uploaded nothing (for example the Trusted Publisher or the `pypi`
+  environment is not set up yet), fix the cause outside the tag (PyPI or
+  GitHub settings) and re-run the failed job on the same run: no new tag
+  or release is needed. If the cause is in the tagged code, delete the
+  release and the tag (below) and cut them again.
+- **Deleting a tag and its GitHub Release.** Only when nothing of that
+  version reached PyPI (<https://pypi.org/project/django-codenerix-email/X.Y.Z/>
+  answers 404):
+
+  ```bash
+  gh release delete vX.Y.Z --cleanup-tag --yes   # release and remote tag
+  git push origin :refs/tags/vX.Y.Z              # remote tag, if no release existed
+  git tag -d vX.Y.Z                              # local tag
+  ```
+
+  If any file of that version is on PyPI, do not re-make it: bump to the
+  next patch version and release that.
+- **Partial upload** (the sdist reached PyPI, the wheel did not). A plain
+  `uv publish` stops on the file that already exists.
+  `uv publish --check-url https://pypi.org/simple/` checks the index first
+  and skips a file only if the exact same file is already there; a rebuild
+  whose archive differs byte for byte is still refused. `release.yml` runs
+  plain `uv publish`, so re-running it does not skip anything: when in
+  doubt, release the next patch version.
+- **A leftover `.tagmsg`.** It is ignored by git, so it does not trip the
+  untracked-files guard; `make publish` overwrites it on the next run.
 
 ## Versioning convention
 

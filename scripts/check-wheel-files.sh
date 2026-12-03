@@ -6,6 +6,11 @@ set -euo pipefail
 
 pkg=codenerix_email
 
+# Without its tools the comparison below would see two empty lists and pass
+for tool in git unzip; do
+    command -v "$tool" >/dev/null 2>&1 || { echo "ERROR: $tool not found"; exit 1; }
+done
+
 shopt -s nullglob
 wheels=(dist/*.whl)
 if [ "${#wheels[@]}" -ne 1 ]; then
@@ -13,12 +18,19 @@ if [ "${#wheels[@]}" -ne 1 ]; then
     exit 1
 fi
 
+tracked=$(git ls-files "$pkg") || { echo "ERROR: git ls-files failed"; exit 1; }
+if [ -z "$tracked" ]; then
+    echo "ERROR: git ls-files lists no file under $pkg"
+    exit 1
+fi
+listing=$(unzip -Z1 "${wheels[0]}") || { echo "ERROR: could not list ${wheels[0]}"; exit 1; }
+
 # "-" lines: tracked but missing from the wheel; "+" lines: in the wheel but not tracked
 if ! diff -u --label "git ls-files $pkg" --label "${wheels[0]}" \
-    <(git ls-files "$pkg" | LC_ALL=C sort) \
-    <(unzip -Z1 "${wheels[0]}" | grep -v '\.dist-info/' | LC_ALL=C sort); then
+    <(printf '%s\n' "$tracked" | LC_ALL=C sort) \
+    <(printf '%s\n' "$listing" | { grep -v '\.dist-info/' || true; } | LC_ALL=C sort); then
     echo "ERROR: the wheel does not ship exactly the tracked files of $pkg"
     exit 1
 fi
 
-echo "OK: the wheel ships the $(git ls-files "$pkg" | wc -l) tracked files of $pkg"
+echo "OK: the wheel ships the $(printf '%s\n' "$tracked" | wc -l) tracked files of $pkg"
