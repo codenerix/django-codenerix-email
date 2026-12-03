@@ -34,6 +34,9 @@ jobs:
         run: uv sync --locked
       - name: ruff check
         run: uv run --no-sync --no-build ruff check .
+      - name: ruff format --check
+        # Only tests/ is formatted yet; the package keeps its layout until its cleanup
+        run: uv run --no-sync --no-build ruff format --check tests
 
   types:
     name: Type check (mypy)
