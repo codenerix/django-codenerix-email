@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Changed
+- Packaging moved from setup.py to pyproject.toml (hatchling) and uv.lock;
+  releases are published from GitHub Actions through PyPI trusted
+  publishing (RELEASING.md). The wheel ships exactly the tracked files of
+  codenerix_email: the __pycache__ and .mypy_cache entries the old builds
+  picked up are gone (1704 entries, 3.7 MB in 4.0.53; 44 entries, 54 KB
+  now), and so is the py2 tag. Metadata: SPDX license Apache-2.0,
+  Requires-Python >=3.10, current classifiers. Requirements unchanged.
+- models.py formatting cleanup, no behaviour change.
+- Catalogs: source references refreshed, no translation change.
+- README: SonarCloud quality gate badge.
+
+### Added
+- CI: ruff, mypy and a smoke test suite on Python 3.11 to 3.14.
+- SECURITY.md and RELEASING.md.
+
 ## [4.0.53] - 2026-08-14
 - Bounce DSN parser reads per-recipient fields (RFC 3464), not only the
   per-message block, so Action/Status were never found
