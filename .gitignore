@@ -95,3 +95,9 @@ ENV/
 dist
 dist
 dist
+
+# Tool caches
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/

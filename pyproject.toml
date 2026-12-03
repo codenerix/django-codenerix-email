@@ -1,0 +1,161 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "django-codenerix-email"
+dynamic = ["version"]
+description = "Codenerix Email is a module that enables CODENERIX to set send emails in a general manner."
+readme = "README.rst"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Juan Miguel Taboada Godoy", email = "juanmi@juanmitaboada.com" },
+    { name = "Juan Soler Ruiz", email = "soleronline@gmail.com" },
+]
+keywords = ["django", "codenerix", "management", "erp", "crm", "send email"]
+classifiers = [
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+]
+# Same requirement strings as the setup.py they replace; uv.lock pins the
+# versions this repo is tested against.
+dependencies = [
+    "django_codenerix>=5.0.69",
+    "django_codenerix_extensions>=4.0.4",
+    "IMAPClient>=3.0.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/codenerix/django-codenerix-email"
+Source = "https://github.com/codenerix/django-codenerix-email"
+Changelog = "https://github.com/codenerix/django-codenerix-email/blob/master/CHANGELOG"
+
+# ----------------------------------------------------------------------------
+# Dev dependencies (PEP 735). Installed by default with `uv sync`.
+# Aligned with django-codenerix and codenerix-lib.
+# ----------------------------------------------------------------------------
+[dependency-groups]
+dev = [
+    "pre-commit",
+    # ruff pinned to match the ruff-pre-commit mirror rev so `uv run ruff` and
+    # the hook never diverge.
+    "ruff==0.14.5",
+    "mypy",
+    # Not run in CI yet: the package still has findings to clear first.
+    "basedpyright",
+    # Pytest stack
+    "pytest>=9",
+    "pytest-django",
+    # Markdown lint
+    "pymarkdownlnt",
+    # Type stubs (used by mypy)
+    "django-stubs[compatible-mypy]",
+]
+
+# ----------------------------------------------------------------------------
+# Ruff - linter and formatter (same rules as django-codenerix)
+# ----------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# E, W: pycodestyle | F: pyflakes | B: bugbear | I: isort
+# UP: pyupgrade | COM: flake8-commas
+select = ["E", "F", "W", "B", "I", "UP", "COM"]
+ignore = [
+    # ruff-format handles trailing commas; disable the conflicting rule.
+    "COM812",
+    # ruff-format owns line length; E501 only fires on unsplittable lines.
+    "E501",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Findings the package already had when the toolchain arrived, left for a
+# cleanup of its own; everything outside the package meets every rule.
+"codenerix_email/**" = [
+    "B006",
+    "B904",
+    "I001",
+    "UP006",
+    "UP009",
+    "UP010",
+    "UP032",
+    "UP035",
+    "UP045",
+]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-single-line = false
+
+[tool.ruff.lint.mccabe]
+max-complexity = 18
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = false
+line-ending = "auto"
+
+# ----------------------------------------------------------------------------
+# Pytest
+# ----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+addopts = "-ra -q"
+DJANGO_SETTINGS_MODULE = "tests.settings"
+# Only tests/: the package ships a management command named test_email.py
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+# ----------------------------------------------------------------------------
+# Type checkers. mypy keeps the settings of the former mypy.ini.
+# ----------------------------------------------------------------------------
+[tool.mypy]
+plugins = ["mypy_django_plugin.main"]
+
+[tool.django-stubs]
+django_settings_module = "codenerix_email.test_settings"
+
+[[tool.mypy.overrides]]
+module = ["imapclient.*"]
+ignore_missing_imports = true
+
+[tool.pyright]
+venvPath         = "."
+venv             = ".venv"
+pythonVersion    = "3.10"
+typeCheckingMode = "standard"
+include          = ["codenerix_email"]
+
+[tool.pymarkdown]
+# MD013 (line-length) is noise for prose; everything else stays on.
+plugins.md013.enabled = false
+
+# ----------------------------------------------------------------------------
+# Build
+# ----------------------------------------------------------------------------
+[tool.hatch.version]
+path = "codenerix_email/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["codenerix_email"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["codenerix_email", "README.rst", "CHANGELOG", "LICENSE"]

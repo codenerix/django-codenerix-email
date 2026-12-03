@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+# Cancel older runs of the same ref when a new one arrives
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Every uv call must match uv.lock
+env:
+  UV_LOCKED: "1"
+
+# Each job builds and installs once, in its "Sync (dev)" step; the "uv run" steps
+# after it use --no-sync --no-build so they never re-sync or run build scripts.
+# The sync itself may build: yattag (through django-codenerix) ships no wheel.
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        # One cache key per job: they all run on the same system Python and
+        # would race to save a single key
+        with:
+          cache-suffix: lint
+      - name: Sync (dev)
+        run: uv sync --locked
+      - name: ruff check
+        run: uv run --no-sync --no-build ruff check .
+
+  types:
+    name: Type check (mypy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          cache-suffix: types
+      - name: Sync (dev)
+        run: uv sync --locked
+      - name: mypy
+        run: uv run --no-sync --no-build mypy codenerix_email
+
+  test:
+    name: Tests (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          cache-suffix: py${{ matrix.python-version }}
+      - name: Install gettext
+        # msgfmt for the catalog tests, which skip without it
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gettext
+          msgfmt --version
+      - name: Sync (dev)
+        run: uv sync --locked --python ${{ matrix.python-version }}
+      - name: pytest
+        # DJANGO_SETTINGS_MODULE comes from [tool.pytest.ini_options]
+        run: uv run --no-sync --no-build pytest

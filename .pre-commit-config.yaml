@@ -1,0 +1,102 @@
+# Pre-commit for django-codenerix-email, aligned with codenerix-lib. The hooks
+# mirror what CI checks, so a commit is never blocked or rewritten by a check
+# CI does not run:
+#   - ruff (lint) and uv-lock run from pinned mirrors; ruff (format) only on
+#     tests/, as CI
+#   - mypy and pymarkdown run via `uv run` so they resolve the project venv and
+#     all imports. Run `uv sync` once first.
+default_language_version:
+  python: python3.10
+
+repos:
+  # ==========================================================================
+  # Standard hooks
+  # ==========================================================================
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-ast
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: debug-statements
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: destroyed-symlinks
+      - id: detect-private-key
+
+  # ==========================================================================
+  # Ruff - replaces black, isort, flake8, pyupgrade, add-trailing-comma
+  # ==========================================================================
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.5
+    hooks:
+      - id: ruff
+        name: ruff (lint)
+        args: [--fix]
+      - id: ruff-format
+        name: ruff (format)
+        # Only tests/ is formatted yet, as in CI
+        files: ^tests/
+
+  # ==========================================================================
+  # uv - keep the lockfile in sync
+  # NOTE: rev must track the uv you actually run locally; an older hook would
+  # rewrite uv.lock in a stale format on every run.
+  # ==========================================================================
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.11.19
+    hooks:
+      - id: uv-lock
+
+  # ==========================================================================
+  # Type-checker and markdown via uv run (need the project venv)
+  # ==========================================================================
+  - repo: local
+    hooks:
+      # Whole package, like CI: per-file mypy is unsound because inference
+      # crosses files.
+      - id: mypy
+        name: mypy
+        entry: uv run mypy codenerix_email
+        language: system
+        files: ^codenerix_email/.*\.py$
+        pass_filenames: false
+
+      - id: pymarkdown
+        name: pymarkdown
+        entry: uv run pymarkdown scan
+        language: system
+        types: [markdown]
+        require_serial: true
+
+  # ==========================================================================
+  # Misc
+  # ==========================================================================
+  - repo: https://github.com/get-woke/woke
+    rev: v0.19.0
+    hooks:
+      - id: woke-from-source
+
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.2
+    hooks:
+      - id: bandit
+        args: ["-r", "-lll"]
+
+# pre-commit uses re.search, so each name is anchored to whole path segments;
+# a bare `\.git` also matched `.github/` and `.gitignore`, and `dist`/`build`
+# would match any path containing those words
+exclude: >
+  (?x)
+  (^|/)(
+      \.env
+    | \.git
+    | \.tox
+    | \.venv
+    | __pycache__
+    | _build
+    | build
+    | dist
+  )(/|$)
