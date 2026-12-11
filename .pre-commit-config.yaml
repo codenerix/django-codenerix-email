@@ -6,7 +6,7 @@
 #   - mypy and pymarkdown run via `uv run` so they resolve the project venv and
 #     all imports. Run `uv sync` once first.
 default_language_version:
-  python: python3.10
+  python: python3.11
 
 repos:
   # ==========================================================================
