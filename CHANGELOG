@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   error, reporting it raised `AttributeError`, which hid the error and left
   the rest of the queue marked as sending. The error is now logged with the
   message's pk and raised, and the queue is freed.
+- The message list no longer uses the obsolete `<center>` and `<nobr>` tags;
+  Bootstrap classes keep the same layout.
 
 ## [4.0.54] - 2026-12-03
 ### Changed
