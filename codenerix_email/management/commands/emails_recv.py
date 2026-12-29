@@ -310,14 +310,6 @@ class Command(BaseCommand):
                         )
                     )
 
-            except Exception as e:
-                raise
-                self.stderr.write(
-                    self.style.ERROR(
-                        f"An error occurred during synchronization: {e}"
-                    )
-                )
-
             finally:
                 # Logout from the server
                 try:
