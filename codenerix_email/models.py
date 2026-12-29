@@ -344,7 +344,7 @@ class EmailMessage(CodenerixModel):
                     email.log += f"Error: {e}\n"
                     email.sending = False
                     email.save()
-                    email.warning(f"Error at EmailMessage<{{email.pk}}>: {e}")
+                    logger.warning(f"Error at EmailMessage<{email.pk}>: {e}")
 
                     # Set all emails to not sending, since we are stopping now
                     emails.update(sending=False)

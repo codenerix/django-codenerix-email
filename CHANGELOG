@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   files, and pushes `master` and the release tag, no other, atomically.
   "Recovery" gives the way back after a rejected push.
 
+### Fixed
+- `EmailMessage.process_queue()`: when a message failed with an unexpected
+  error, reporting it raised `AttributeError`, which hid the error and left
+  the rest of the queue marked as sending. The error is now logged with the
+  message's pk and raised, and the queue is freed.
+
 ## [4.0.54] - 2026-12-03
 ### Changed
 - Packaging moved from setup.py to pyproject.toml (hatchling) and uv.lock;
