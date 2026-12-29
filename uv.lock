@@ -305,7 +305,7 @@ wheels = [
 
 [[package]]
 name = "codenerix-lib"
-version = "1.1.0"
+version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorama" },
@@ -314,9 +314,9 @@ dependencies = [
     { name = "textnorm" },
     { name = "unidecode" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/16/32/35cb4275b15af8ec4bce8cbf50a7be5813ce194eb9704830b959cc6471e8/codenerix_lib-1.1.0.tar.gz", hash = "sha256:884a8e32e5abbeada6853f2011d375d8777e3d864edb4654ab58ca372def1b2a", size = 67782, upload-time = "2026-10-07T15:30:32.307Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d5/9f/899d3f8c09a6bf14c1084cc5bf292c3c34204b449f851c7492c71e24814d/codenerix_lib-1.2.0.tar.gz", hash = "sha256:ccccecb4a38a06d4ac60e96c93e250ec3b7271f3b8ed7a2602729b1eed0b8cc5", size = 69078, upload-time = "2026-12-18T13:05:33.567Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bd/0f/a3c2b99abed9e6273c4435ad6c193fbadac2636bfaa3279694eac811ff4c/codenerix_lib-1.1.0-py3-none-any.whl", hash = "sha256:8d84af458148ac5dbc9b36a75ed23ad9a8cbdda2dfb9b2e5b79fb0665d3d2199", size = 20392, upload-time = "2026-10-07T15:30:31.303Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/d5/87beb942a22605c07572097d83aeb8412b4130e368810c9ef3190d80ad7a/codenerix_lib-1.2.0-py3-none-any.whl", hash = "sha256:36294d7abc865e92718663e2cf9c8d26189028b83602be1b98009b9043218ab2", size = 20806, upload-time = "2026-12-18T13:05:32.765Z" },
 ]
 
 [[package]]
@@ -396,7 +396,7 @@ wheels = [
 
 [[package]]
 name = "django-codenerix"
-version = "6.5.0"
+version = "6.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "codenerix-lib" },
@@ -420,9 +420,9 @@ dependencies = [
     { name = "unidecode" },
     { name = "yattag" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f0/a1/12929ab60930426ff22f82bf42503da07004db75a48f36eb005864e53549/django_codenerix-6.5.0.tar.gz", hash = "sha256:01b91257c2c1a5f7d63004226fb90a5872ee70d79bc4fcb77d6fa541fc2774a4", size = 3977213, upload-time = "2026-12-03T06:46:31.753Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fa/29/3bb6d5aad94ddafaba716c8cd0afa4e99dcf1122f8787b61bfe69cf21f30/django_codenerix-6.6.0.tar.gz", hash = "sha256:4e6d7982d5657804c8216a908d5db7378c324846d9b8c7b54816552c35e7afb9", size = 3983959, upload-time = "2026-12-18T19:35:47.827Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/52/80/bd45bee8b281df38c968ee57fb1ad571d9564bd88d1fb2744adabb30be43/django_codenerix-6.5.0-py3-none-any.whl", hash = "sha256:f517b60fb6280188cd6a33ec8de74576a81baf410e40001d70363d8aa2a10064", size = 4907336, upload-time = "2026-12-03T06:46:29.565Z" },
+    { url = "https://files.pythonhosted.org/packages/35/b2/6e0b868785fc890baf478e0f2b81ff04e7276e5919146de15bd5ce283e8a/django_codenerix-6.6.0-py3-none-any.whl", hash = "sha256:dbe0b444073d0472dbe39d1558d475718b01184bffdc50b65291a6a05fd1ee92", size = 4916019, upload-time = "2026-12-18T19:35:45.694Z" },
 ]
 
 [[package]]
@@ -467,14 +467,14 @@ dev = [
 
 [[package]]
 name = "django-codenerix-extensions"
-version = "4.0.4"
+version = "4.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django-codenerix" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/74/cb/1731bafcc79bf49629945588c3a584e8f05f2585aeb14fa2c50da5afaed9/django_codenerix_extensions-4.0.4.tar.gz", hash = "sha256:f1f548455485ae69303f20425986bdc2805dfc9405bde9f1c77c264d8a60ffe7", size = 70732, upload-time = "2024-12-23T10:07:17.749Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/48/55/6d2f771facab952e843fd2488eea8501afcb105b7a623f4c3c2548cadb41/django_codenerix_extensions-4.1.0.tar.gz", hash = "sha256:826c7ab7ac3ce29e67a0f9861377ab7c5d1dbb6e98bc9619936330a59b3ff79d", size = 57480, upload-time = "2026-12-29T10:22:28.707Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dc/b8/91b60fc435badec98197904f8b1f63aa8470ee6d7c2660d91a810ba88dc6/django_codenerix_extensions-4.0.4-py2.py3-none-any.whl", hash = "sha256:a1dba700c362f688c4df762fc989c26838f341a2203bc764f06bfe56b7352324", size = 105710, upload-time = "2024-12-23T10:07:21.092Z" },
+    { url = "https://files.pythonhosted.org/packages/08/9c/a1ff6669c5d0d71466514196e9a5ef48be937032a6a7aa5eedf9d3ad3504/django_codenerix_extensions-4.1.0-py3-none-any.whl", hash = "sha256:1d0354c9bf546941736a0e15fc44546f3a61ec2d2f0aac7d079edd81e0d04970", size = 80782, upload-time = "2026-12-29T10:22:27.729Z" },
 ]
 
 [[package]]
