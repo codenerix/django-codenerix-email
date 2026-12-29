@@ -76,7 +76,8 @@ publish: release-guards lint test build-check
 	@# "#", which would strip the CHANGELOG headings from the release notes
 	git tag -a --cleanup=verbatim "v$(VERSION)" -F .tagmsg
 	@rm -f .tagmsg
-	git push origin master --tags
+	@# --atomic: if origin rejects the master push, the tag is not pushed either
+	git push --atomic origin master --tags
 	-# Wait for CI on the pushed commit BEFORE publishing anything...
 	@# The local gate only covers one Python; CI runs the whole matrix. A red
 	@# CI must stop the release, not be discovered after it is public.

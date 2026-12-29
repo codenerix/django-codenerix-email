@@ -64,7 +64,8 @@ Done once per project; you do **not** repeat this for each release.
 3. Commits the pending changes as `Release X.Y.Z` (skipped if the bump is
    already committed), creates the annotated tag `vX.Y.Z` with the
    `CHANGELOG` section, headings included, as its message, and pushes
-   `master` and the tag.
+   `master` and the tag in one atomic push: if origin refuses either, it
+   takes neither.
 4. Waits for the CI run on that commit and stops if it is not green.
 5. Creates the GitHub Release from the tag, which triggers
    `release.yml`, and follows that run until it finishes.
@@ -74,8 +75,21 @@ A green Release run means it is live on PyPI:
 
 ## Recovery
 
-What is public after each step decides the way back. PyPI never accepts the
-same file name twice, not even after the release is deleted there.
+What is public after each step decides the way back. A file name PyPI has
+served can never be uploaded again with other content, and not at all after
+the file is deleted there.
+
+- **The push is rejected** (for example `master` moved on origin after the
+  guards ran). The push is atomic, so neither `master` nor the tag reached
+  origin and nothing is public, but the release commit and the tag exist
+  locally. Delete the local tag, put the release commit on top of origin and
+  publish again (the commit step is skipped):
+
+  ```bash
+  git tag -d vX.Y.Z
+  git pull --rebase origin master
+  make publish
+  ```
 
 - **CI is red after the tag push.** `make publish` stops before the GitHub
   Release exists, so nothing reached PyPI; the version bump commit and the
@@ -94,8 +108,13 @@ same file name twice, not even after the release is deleted there.
   or release is needed. If the cause is in the tagged code, delete the
   release and the tag (below) and cut them again.
 - **Deleting a tag and its GitHub Release.** Only when nothing of that
-  version reached PyPI (<https://pypi.org/project/django-codenerix-email/X.Y.Z/>
-  answers 404):
+  version reached PyPI, that is when this prints `404`:
+
+  ```bash
+  curl -s -o /dev/null -w '%{http_code}\n' https://pypi.org/pypi/django-codenerix-email/X.Y.Z/json
+  ```
+
+  Then:
 
   ```bash
   gh release delete vX.Y.Z --cleanup-tag --yes   # release and remote tag
@@ -105,13 +124,13 @@ same file name twice, not even after the release is deleted there.
 
   If any file of that version is on PyPI, do not re-make it: bump to the
   next patch version and release that.
-- **Partial upload** (the sdist reached PyPI, the wheel did not). A plain
-  `uv publish` stops on the file that already exists.
-  `uv publish --check-url https://pypi.org/simple/` checks the index first
-  and skips a file only if the exact same file is already there; a rebuild
-  whose archive differs byte for byte is still refused. `release.yml` runs
-  plain `uv publish`, so re-running it does not skip anything: when in
-  doubt, release the next patch version.
+- **Partial upload** (one of the two files reached PyPI, the other did
+  not). PyPI accepts the identical file again, but refuses a file of the
+  same name with different content. Re-running the failed Release job
+  rebuilds both files on a new runner, and the rebuilt archive can differ
+  byte for byte from the one already uploaded (the build backend is not
+  pinned), so it may be refused: when in doubt, release the next patch
+  version.
 - **A leftover `.tagmsg`.** It is ignored by git, so it does not trip the
   untracked-files guard; `make publish` overwrites it on the next run.
 

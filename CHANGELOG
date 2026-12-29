@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   is no longer supported.
 - Secret scanning: a gitleaks pre-commit hook and a CI job check every
   commit (RELEASING.md, "Secret scanning").
+- Release process: `make publish` pushes `master` and the tag atomically, and
+  RELEASING.md, "Recovery", gives the way back after a rejected push.
 
 ## [4.0.54] - 2026-12-03
 ### Changed
