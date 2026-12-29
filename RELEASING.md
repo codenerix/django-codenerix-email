@@ -16,16 +16,20 @@ This document describes how to cut and publish a new release of
   (OIDC): the workflow proves its identity to PyPI with a short-lived
   token that only exists during the run.
 
-The release workflow enforces two guards and refuses to publish if either
+The release workflow enforces three guards and refuses to publish if any
 fails:
 
 1. **Tag matches `__version__`:** the tag (`vX.Y.Z`) must match the
    version string in `codenerix_email/__init__.py`.
-2. **The wheel ships exactly the tracked package files:** the file list of
+2. **Wheel and sdist ship exactly the tracked files:** the file list of
    the wheel (without its `.dist-info`) must equal
-   `git ls-files codenerix_email`, so no catalog, migration or static file
-   is missing and no cache or stray file slips in
-   (`scripts/check-wheel-files.sh`).
+   `git ls-files codenerix_email`, and the sdist must hold the tracked files
+   of its `only-include` paths plus `.gitignore`, `PKG-INFO` and
+   `pyproject.toml`, so no module is missing and no cache or stray file
+   slips in (`scripts/check-wheel-files.sh`).
+3. **`py.typed` is bundled:** the wheel must contain
+   `codenerix_email/py.typed`, or downstream type checkers silently stop
+   seeing the package's annotations.
 
 ## One-time setup
 
@@ -58,14 +62,18 @@ Done once per project; you do **not** repeat this for each release.
 1. `release-guards`: the version is readable, the current branch is
    `master` and contains `origin/master` (fetched first), the tag `vX.Y.Z`
    exists neither locally nor on origin, `CHANGELOG` has an entry for it,
-   and there are no untracked files.
-2. `lint` (ruff, mypy), `test` and `build-check` (local build plus the
-   wheel file-list guard).
+   there are no untracked files, and, if the version bump is not committed
+   yet, no tracked file differs from `HEAD` but `CHANGELOG` and
+   `codenerix_email/__init__.py` (`git commit -am` would commit them all), and
+   gettext (`msgfmt`, `xgettext`) is installed, since the catalog tests skip
+   without it.
+2. `lint` (ruff, mypy), `test` and `build-check` (a build of
+   a copy of the tracked files, plus the file-list and `py.typed` guards).
 3. Commits the pending changes as `Release X.Y.Z` (skipped if the bump is
    already committed), creates the annotated tag `vX.Y.Z` with the
    `CHANGELOG` section, headings included, as its message, and pushes
-   `master` and the tag in one atomic push: if origin refuses either, it
-   takes neither.
+   `master` and that tag, no other, in one atomic push: if origin refuses
+   either, it takes neither.
 4. Waits for the CI run on that commit and stops if it is not green.
 5. Creates the GitHub Release from the tag, which triggers
    `release.yml`, and follows that run until it finishes.
@@ -101,7 +109,7 @@ the file is deleted there.
   below), fix and commit on `master`, and run `make publish` again: the
   commit step is skipped because the bump is already committed.
 - **The Release run failed.** Read which step failed. If it failed before
-  "Publish to PyPI" (tag guard, build, wheel file list) or that step
+  "Publish to PyPI" (tag guard, build, wheel guards) or that step
   uploaded nothing (for example the Trusted Publisher or the `pypi`
   environment is not set up yet), fix the cause outside the tag (PyPI or
   GitHub settings) and re-run the failed job on the same run: no new tag
@@ -215,10 +223,15 @@ The hook's `rev` and `GITLEAKS_VERSION` and the two sha256 values in
 - **Workflow fails on "Tag must match `__version__`".** You tagged a
   version that does not match `codenerix_email/__init__.py`. Fix the version
   string (or the tag) so they agree, then re-tag.
-- **Workflow fails on "Verify the wheel file list".** The diff in the log
-  names each file: `-` lines are tracked but missing from the wheel, `+`
-  lines are in the wheel but not tracked. Check
-  `[tool.hatch.build.targets.wheel]` in `pyproject.toml` and `.gitignore`.
+- **Workflow fails on "Verify the wheel and sdist file lists".** The diff in
+  the log names each file: `-` lines are expected but missing from the
+  archive, `+` lines are in the archive but not expected. Check
+  `[tool.hatch.build.targets.wheel]` and `[tool.hatch.build.targets.sdist]`
+  in `pyproject.toml`, `.gitignore`, and the lists at the top of
+  `scripts/check-wheel-files.sh`.
+- **Workflow fails on "Verify py.typed is bundled".** Check that
+  `codenerix_email/py.typed` is tracked, and
+  `[tool.hatch.build.targets.wheel]` in `pyproject.toml`.
 - **`uv publish` is rejected by PyPI.** The Trusted Publisher config on
   PyPI does not match this repo/workflow/environment. Re-check owner,
   repository, workflow filename, and environment name.
